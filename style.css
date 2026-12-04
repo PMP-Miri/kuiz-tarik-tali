@@ -1,0 +1,111 @@
+:root {
+  --night: #040a20;
+  --navy: #0b1a4a;
+  --deep: #081236;
+  --line: rgba(120, 150, 255, 0.18);
+  --red: #ff3355;
+  --red-glow: rgba(255, 51, 85, 0.55);
+  --blue: #2ee6ff;
+  --blue-glow: rgba(46, 230, 255, 0.5);
+  --gold: #ffc23d;
+  --chalk: #e8eeff;
+  --mute: #8d9cd3;
+  --display: 'Bungee', 'Impact', sans-serif;
+  --body: 'Outfit', system-ui, sans-serif;
+  --r-lg: 22px;
+  --r-sm: 12px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: var(--body);
+  color: var(--chalk);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #1b3a9a 0%, transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, #2a0f4a 0%, transparent 60%),
+    radial-gradient(900px 500px at 90% 110%, #062f58 0%, transparent 60%),
+    linear-gradient(180deg, #0a1640 0%, var(--night) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+/* Cahaya lampu stadium */
+body::before, body::after {
+  content: '';
+  position: fixed; top: -20vh; width: 40vw; height: 140vh;
+  pointer-events: none; z-index: 0;
+  background: linear-gradient(180deg, rgba(160, 190, 255, 0.10), transparent 70%);
+  filter: blur(30px);
+  animation: sweep 14s ease-in-out infinite alternate;
+}
+body::before { left: -5vw; transform-origin: top left; transform: rotate(-18deg); }
+body::after { right: -5vw; transform-origin: top right; transform: rotate(18deg); animation-delay: -7s; }
+@keyframes sweep { from { opacity: 0.4; } to { opacity: 1; } }
+
+main, .screen { position: relative; z-index: 1; }
+h1, h2, h3, .display { font-family: var(--display); font-weight: 400; letter-spacing: 0.01em; margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+.panel {
+  background: linear-gradient(160deg, rgba(40, 64, 160, 0.28), rgba(10, 20, 60, 0.55));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 60px rgba(0, 0, 20, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  border: 0; cursor: pointer; border-radius: 999px;
+  padding: 0.85em 1.6em; font-weight: 700; font-size: 1rem;
+  background: linear-gradient(180deg, #ffd66b, var(--gold));
+  color: #2a1a00;
+  box-shadow: 0 6px 0 #b9820c, 0 12px 30px rgba(255, 194, 61, 0.3);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b9820c, 0 6px 16px rgba(255, 194, 61, 0.3); }
+.btn:disabled { filter: grayscale(1) brightness(0.6); cursor: not-allowed; transform: none; }
+.btn.ghost { background: rgba(255, 255, 255, 0.06); color: var(--chalk); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:active { transform: translateY(1px); }
+.btn.small { padding: 0.5em 1em; font-size: 0.88rem; }
+.btn.red { background: linear-gradient(180deg, #ff6b85, var(--red)); color: #fff; box-shadow: 0 6px 0 #a3142e, 0 12px 30px var(--red-glow); }
+.btn.blue { background: linear-gradient(180deg, #8ff3ff, var(--blue)); color: #00262e; box-shadow: 0 6px 0 #0d8aa0, 0 12px 30px var(--blue-glow); }
+
+label.field { display: grid; gap: 0.35em; font-size: 0.92rem; color: var(--mute); }
+input[type=text], input[type=number], textarea, select {
+  width: 100%;
+  background: rgba(3, 8, 30, 0.55);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 0.7em 0.9em;
+  color: var(--chalk);
+}
+input:focus, textarea:focus { border-color: var(--gold); outline: none; }
+textarea { resize: vertical; min-height: 3em; }
+
+.muted { color: var(--mute); }
+.red-t { color: var(--red); text-shadow: 0 0 24px var(--red-glow); }
+.blue-t { color: var(--blue); text-shadow: 0 0 24px var(--blue-glow); }
+
+/* Warna pilihan jawapan (sengaja bukan merah/biru supaya tak keliru dengan pasukan) */
+.opt-0 { --opt: #a970ff; }
+.opt-1 { --opt: #ffb02e; }
+.opt-2 { --opt: #2fe39a; }
+.opt-3 { --opt: #ff6fc8; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: #0e1d55; border: 1px solid var(--line); padding: 0.8em 1.2em; border-radius: 999px;
+  z-index: 100; animation: pop 0.25s ease-out;
+}
+@keyframes pop { from { transform: translate(-50%, 10px) scale(0.95); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuiz Tarik Tali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/host.css">
+</head>
+<body>
+
+<!-- 1. TETAPAN & SOALAN -->
+<section id="setup" class="screen active">
+  <header class="hero">
+    <svg class="hero-mark" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><linearGradient id="hm" x1="0" x2="1"><stop offset="0" stop-color="#ff3355"/><stop offset="1" stop-color="#2ee6ff"/></linearGradient></defs>
+      <circle cx="60" cy="60" r="56" fill="none" stroke="url(#hm)" stroke-width="4"/>
+      <path d="M10 64 Q60 74 110 64" stroke="#ffc23d" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M60 68 L60 96 L80 88 Z" fill="#ffc23d"/>
+    </svg>
+    <div>
+      <h1><span class="r">Kuiz</span> Tarik <span class="b">Tali</span></h1>
+      <p>Dua pasukan, satu tali. Jawab betul dan pantas untuk tarik bendera melepasi garisan penamat pasukan anda.</p>
+    </div>
+  </header>
+
+  <div class="setup-grid">
+    <div class="panel">
+      <div class="ph">
+        <h2>Soalan <span id="qCount" class="muted"></span></h2>
+        <div class="tools">
+          <button class="btn small" id="addQ">+ Tambah soalan</button>
+          <button class="btn small ghost" id="importQ">Import JSON</button>
+          <button class="btn small ghost" id="exportQ">Eksport JSON</button>
+          <button class="btn small ghost" id="resetQ">Guna soalan contoh</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <p class="hint" style="margin-bottom:12px">Tandakan bulatan di sebelah jawapan yang betul. Pilihan kosong tidak dipaparkan (minimum 2 pilihan). Semua disimpan automatik dalam pelayar ini.</p>
+      <div id="qList"></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><h2>Tetapan</h2></div>
+      <div id="settingsForm"></div>
+      <p class="estimate" id="estimate"></p>
+    </div>
+  </div>
+
+  <div class="cta"><button class="btn" id="openLobby">Buka lobi dan jana QR</button></div>
+</section>
+
+<!-- 2. LOBI -->
+<section id="lobby" class="screen">
+  <div class="lobby-grid">
+    <div class="team-slot red" id="slot-red"></div>
+    <div class="panel leader-qr">
+      <h2>Ketua pasukan, imbas untuk cipta pasukan</h2>
+      <div class="qr" id="leaderQr"></div>
+      <p class="url" id="leaderUrl"></p>
+      <p class="status" id="netStatus">Menyambung ke pelayan...</p>
+      <p class="hint">Selepas ketua cipta pasukan, QR pasukan akan muncul di sisi warna mereka untuk ahli imbas.</p>
+    </div>
+    <div class="team-slot blue" id="slot-blue"></div>
+  </div>
+  <div class="cta">
+    <button class="btn ghost" id="backSetup">Kembali ke tetapan</button>
+    <button class="btn" id="startBtn" disabled>Mula permainan</button>
+  </div>
+</section>
+
+<!-- 3. PERMAINAN -->
+<section id="game" class="screen">
+  <div class="hud">
+    <div class="hteam red"><div class="score" id="scoreRed">0</div><div><div class="nm red-t" id="nameRed"></div><div class="sub" id="subRed"></div></div></div>
+    <div class="timer" id="timer">
+      <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44" fill="none" stroke-width="8"/><circle class="bar" id="timerBar" cx="50" cy="50" r="44" fill="none" stroke-width="8" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>
+      <div class="num" id="timerNum">20</div>
+      <div class="qn" id="qNum"></div>
+    </div>
+    <div class="hteam blue"><div class="score" id="scoreBlue">0</div><div><div class="nm blue-t" id="nameBlue"></div><div class="sub" id="subBlue"></div></div></div>
+  </div>
+  <div class="qcard panel" id="qcard">
+    <p class="qtext" id="qText"></p>
+    <div class="hopts" id="qOpts"></div>
+  </div>
+  <div class="arena-wrap" id="arenaWrap">
+    <div class="feed red" id="feedRed"></div>
+    <svg id="arena" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Arena tarik tali"></svg>
+    <div class="feed blue" id="feedBlue"></div>
+    <div class="progress-row" id="progressRow"></div>
+  </div>
+</section>
+
+<!-- 4. TAMAT -->
+<section id="end" class="screen">
+  <canvas id="confetti"></canvas>
+  <div class="winner" id="winner"></div>
+  <div class="score-grid" id="scoreGrid"></div>
+  <div class="cta" style="position:relative;z-index:2">
+    <button class="btn ghost" id="newGame">Permainan baharu</button>
+    <button class="btn" id="rematch">Main semula (pasukan sama)</button>
+  </div>
+</section>
+
+<div class="overlay" id="overlay"></div>
+<button class="sound-toggle" id="soundToggle" aria-label="Senyap / bunyi">🔊</button>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/host.js"></script>
+</body>
+</html>
