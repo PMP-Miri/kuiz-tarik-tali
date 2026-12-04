@@ -20,7 +20,7 @@ Ketika lobi, hos boleh tambah 30 saat, tutup, atau buka semula pendaftaran setia
 ## Letak di GitHub Pages
 
 1. Cipta repositori baharu di GitHub (contoh `kuiz-tarik-tali`), jenis **Public**.
-2. Muat naik semua kandungan folder ini (`index.html`, `join.html`, folder `css` dan `js`) ke akar repositori.
+2. Muat naik semua fail dalam folder ini (`index.html`, `join.html`, `style.css`, `host.css`, `audio.js`, `host.js`, `join.js`) ke akar repositori.
 3. Pergi ke **Settings → Pages**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, kemudian **Save**.
 4. Selepas 1–2 minit, permainan boleh dibuka di `https://NAMA-ANDA.github.io/kuiz-tarik-tali/`.
 
